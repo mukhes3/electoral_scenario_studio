@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+pydantic-settings>=2.6
+openai>=1.54.0
+matplotlib>=3.9
+numpy>=2.1
+PyYAML>=6.0
+electoral-sim>=0.1.0

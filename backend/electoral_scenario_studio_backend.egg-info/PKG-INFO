@@ -1,0 +1,25 @@
+Metadata-Version: 2.4
+Name: electoral-scenario-studio-backend
+Version: 0.1.0
+Summary: Backend for an LLM-assisted 2D election scenario authoring studio.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115
+Requires-Dist: uvicorn[standard]>=0.32
+Requires-Dist: pydantic>=2.9
+Requires-Dist: pydantic-settings>=2.6
+Requires-Dist: openai>=1.54.0
+Requires-Dist: matplotlib>=3.9
+Requires-Dist: numpy>=2.1
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: electoral-sim>=0.1.0
+
+# Backend
+
+FastAPI backend for the electoral scenario studio.
+
+This package provides:
+
+- a validated 2D scenario schema
+- OpenAI-backed scenario generation and refinement
+- rendering via the `electoral_sim` visualization utilities
