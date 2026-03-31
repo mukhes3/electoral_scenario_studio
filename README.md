@@ -42,61 +42,58 @@ git clone https://github.com/mukhes3/electoral_scenario_studio.git
 cd electoral_scenario_studio
 ```
 
-If you do not already have a local checkout of [electoral_sim](https://github.com/mukhes3/electoral_sim), clone that too:
+If you do not already have a local checkout of [electoral_sim](https://github.com/mukhes3/electoral_sim), clone that too. The easiest setup assumes the two repos live next to each other:
 
-```bash
-git clone https://github.com/mukhes3/electoral_sim.git
+```text
+Offline_projects/
+├── electoral_sim/
+└── electoral_scenario_studio/
 ```
 
-### Backend setup
-
-Create a virtual environment and install the backend:
+Then run the setup script:
 
 ```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ../../electoral_sim -e .
+./scripts/setup.sh
 ```
 
-Create a local environment file:
+That script will:
+
+- create `backend/.venv` if needed
+- install the backend in editable mode
+- install your local [electoral_sim](https://github.com/mukhes3/electoral_sim) checkout in editable mode
+- create `backend/.env` from `backend/.env.example` if needed
+- install the frontend dependencies
+
+If your local [electoral_sim](https://github.com/mukhes3/electoral_sim) repo is somewhere else, point the script to it like this:
 
 ```bash
-cp .env.example .env
+ELECTORAL_SIM_PATH=/path/to/electoral_sim ./scripts/setup.sh
 ```
 
-Open `backend/.env` and set your OpenAI key:
-
-```env
-OPENAI_API_KEY=your_api_key_here
-OPENAI_MODEL=gpt-4o-mini
-FRONTEND_ORIGIN=http://localhost:5173
-```
-
-### Frontend setup
-
-In a second terminal:
+If you already have your OpenAI key in your shell environment, the setup script can also prefill `backend/.env` for you:
 
 ```bash
-cd frontend
-npm install
+OPENAI_API_KEY=your_api_key_here ./scripts/setup.sh
+```
+
+You can use the equivalent `make` target if you prefer:
+
+```bash
+make setup
 ```
 
 ## Running the app
 
-Start the backend:
+After setup, start both backend and frontend together with:
 
 ```bash
-cd backend
-source .venv/bin/activate
-uvicorn app.main:app --reload
+./scripts/dev.sh
 ```
 
-Start the frontend:
+Or:
 
 ```bash
-cd frontend
-npm run dev
+make dev
 ```
 
 Then open:
@@ -104,6 +101,16 @@ Then open:
 ```text
 http://localhost:5173
 ```
+
+If `backend/.env` does not already contain your key, add it there before launching:
+
+```env
+OPENAI_API_KEY=your_api_key_here
+OPENAI_MODEL=gpt-4o-mini
+FRONTEND_ORIGIN=http://localhost:5173
+```
+
+The older manual workflow still works if you prefer to start backend and frontend separately.
 
 ## How to use it
 
