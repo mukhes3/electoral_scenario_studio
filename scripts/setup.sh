@@ -4,8 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BACKEND_DIR="$ROOT_DIR/backend"
 FRONTEND_DIR="$ROOT_DIR/frontend"
-DEFAULT_SIM_PATH="$(cd "$ROOT_DIR/.." && pwd)/electoral_sim"
-ELECTORAL_SIM_PATH="${ELECTORAL_SIM_PATH:-$DEFAULT_SIM_PATH}"
+ELECTORAL_SIM_PACKAGE="${ELECTORAL_SIM_PACKAGE:-electoral-simulator>=0.1.0}"
 
 require_cmd() {
   if ! command -v "$1" >/dev/null 2>&1; then
@@ -17,21 +16,14 @@ require_cmd() {
 require_cmd python3
 require_cmd npm
 
-if [ ! -d "$ELECTORAL_SIM_PATH" ]; then
-  echo "Error: electoral_sim was not found at: $ELECTORAL_SIM_PATH" >&2
-  echo "Set ELECTORAL_SIM_PATH to your local electoral_sim checkout and rerun." >&2
-  exit 1
-fi
-
-echo "Using electoral_sim from: $ELECTORAL_SIM_PATH"
-
 echo "==> Setting up backend virtual environment"
 if [ ! -d "$BACKEND_DIR/.venv" ]; then
   python3 -m venv "$BACKEND_DIR/.venv"
 fi
 
 "$BACKEND_DIR/.venv/bin/pip" install --upgrade pip >/dev/null
-"$BACKEND_DIR/.venv/bin/pip" install -e "$ELECTORAL_SIM_PATH" -e "$BACKEND_DIR"
+echo "==> Installing backend and electoral-simulator from PyPI"
+"$BACKEND_DIR/.venv/bin/pip" install "$ELECTORAL_SIM_PACKAGE" -e "$BACKEND_DIR"
 
 if [ ! -f "$BACKEND_DIR/.env" ]; then
   cp "$BACKEND_DIR/.env.example" "$BACKEND_DIR/.env"
@@ -68,5 +60,5 @@ echo "  1. Make sure backend/.env contains your OPENAI_API_KEY"
 echo "  2. Run ./scripts/dev.sh"
 echo
 echo "Optional:"
-echo "  - Set ELECTORAL_SIM_PATH if your local electoral_sim checkout is not next to this repo"
+echo "  - Set ELECTORAL_SIM_PACKAGE if you want to pin a different published simulator version"
 echo "  - Export OPENAI_API_KEY before setup to prefill backend/.env"

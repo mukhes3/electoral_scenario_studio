@@ -17,7 +17,7 @@ dependencies = [
   "matplotlib>=3.9",
   "numpy>=2.1",
   "PyYAML>=6.0",
-  "electoral-sim>=0.1.0",
+  "electoral-simulator>=0.1.0",
 ]
 
 [tool.setuptools.packages.find]

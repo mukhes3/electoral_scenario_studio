@@ -31,7 +31,7 @@ Before starting, make sure you have:
 - Python 3.11 or newer
 - Node.js and npm
 - an OpenAI API key
-- a local copy of [electoral_sim](https://github.com/mukhes3/electoral_sim)
+- internet access for installing [electoral_sim](https://github.com/mukhes3/electoral_sim) from PyPI
 
 ## Installation
 
@@ -40,14 +40,6 @@ Clone this repo:
 ```bash
 git clone https://github.com/mukhes3/electoral_scenario_studio.git
 cd electoral_scenario_studio
-```
-
-If you do not already have a local checkout of [electoral_sim](https://github.com/mukhes3/electoral_sim), clone that too. The easiest setup assumes the two repos live next to each other:
-
-```text
-Offline_projects/
-├── electoral_sim/
-└── electoral_scenario_studio/
 ```
 
 Then run the setup script:
@@ -60,14 +52,14 @@ That script will:
 
 - create `backend/.venv` if needed
 - install the backend in editable mode
-- install your local [electoral_sim](https://github.com/mukhes3/electoral_sim) checkout in editable mode
+- install `electoral-simulator` from PyPI
 - create `backend/.env` from `backend/.env.example` if needed
 - install the frontend dependencies
 
-If your local [electoral_sim](https://github.com/mukhes3/electoral_sim) repo is somewhere else, point the script to it like this:
+If you want to pin a different published simulator version, you can override the package spec like this:
 
 ```bash
-ELECTORAL_SIM_PATH=/path/to/electoral_sim ./scripts/setup.sh
+ELECTORAL_SIM_PACKAGE='electoral-simulator>=0.1.0' ./scripts/setup.sh
 ```
 
 If you already have your OpenAI key in your shell environment, the setup script can also prefill `backend/.env` for you:
